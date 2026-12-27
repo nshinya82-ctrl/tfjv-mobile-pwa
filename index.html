@@ -1,0 +1,2485 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="競馬AI" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" id="metaThemeColor" content="#0b1120" />
+  <title>TFJV Pro AI</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-header: rgba(11, 17, 32, 0.96);
+      --bg-nav: rgba(11, 17, 32, 0.98);
+      --bg-card: #111c33;
+      --bg-card-2: #172542;
+      --bg-detail: rgba(9, 15, 29, 0.85);
+      --bg-soft: rgba(148, 163, 184, 0.12);
+      --bg-input: #0b1120;
+      --bg-sheet: #0f172a;
+      --bg-backdrop: rgba(2, 6, 23, 0.78);
+      --bg-lock-grad: radial-gradient(circle at 50% 18%, rgba(2, 132, 199, 0.24), #0b1120 68%);
+      --border: rgba(148, 163, 184, 0.22);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --text-sub: #94a3b8;
+      --gold: #fbbf24;
+      --gold-text: #fde68a;
+      --gold-bg: rgba(251, 191, 36, 0.16);
+      --gold-bd: rgba(251, 191, 36, 0.55);
+      --cyan: #38bdf8;
+      --cyan-text: #bae6fd;
+      --cyan-bg: rgba(56, 189, 248, 0.18);
+      --cyan-bd: rgba(56, 189, 248, 0.5);
+      --green: #10b981;
+      --green-text: #a7f3d0;
+      --green-bg: rgba(16, 185, 129, 0.16);
+      --green-bd: rgba(16, 185, 129, 0.5);
+      --amber: #f59e0b;
+      --amber-text: #fde68a;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --amber-bd: rgba(245, 158, 11, 0.5);
+      --red: #f43f5e;
+      --red-text: #fecdd3;
+      --red-bg: rgba(244, 63, 94, 0.16);
+      --red-bd: rgba(244, 63, 94, 0.48);
+      --purple: #a78bfa;
+      --purple-text: #ddd6fe;
+      --purple-bg: rgba(167, 139, 250, 0.16);
+      --purple-bd: rgba(167, 139, 250, 0.48);
+      --orange: #fb923c;
+      --head-grad: linear-gradient(135deg, #132241, #0f172a);
+      --fa-god-bg: linear-gradient(135deg, rgba(180, 83, 9, 0.34), rgba(17, 28, 51, 0.96));
+      --fa-auth-bg: linear-gradient(135deg, rgba(3, 105, 161, 0.3), rgba(17, 28, 51, 0.96));
+      --fa-ken-bg: rgba(17, 28, 51, 0.92);
+      --prob-track: rgba(148, 163, 184, 0.16);
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.24);
+      --font-scale: 1;
+      --tab-h: 64px;
+    }
+
+    body.theme-light {
+      --bg: #f1f5f9;
+      --bg-header: rgba(255, 255, 255, 0.96);
+      --bg-nav: rgba(255, 255, 255, 0.98);
+      --bg-card: #ffffff;
+      --bg-card-2: #e2e8f0;
+      --bg-detail: #f8fafc;
+      --bg-soft: rgba(15, 23, 42, 0.06);
+      --bg-input: #f8fafc;
+      --bg-sheet: #ffffff;
+      --bg-backdrop: rgba(15, 23, 42, 0.45);
+      --bg-lock-grad: radial-gradient(circle at 50% 18%, rgba(2, 132, 199, 0.16), #f1f5f9 70%);
+      --border: #cbd5e1;
+      --border-strong: #0284c7;
+      --text: #0f172a;
+      --text-2: #334155;
+      --text-sub: #475569;
+      --gold: #b45309;
+      --gold-text: #92400e;
+      --gold-bg: #fef3c7;
+      --gold-bd: #d97706;
+      --cyan: #0284c7;
+      --cyan-text: #0369a1;
+      --cyan-bg: #e0f2fe;
+      --cyan-bd: #0284c7;
+      --green: #059669;
+      --green-text: #065f46;
+      --green-bg: #d1fae5;
+      --green-bd: #059669;
+      --amber: #d97706;
+      --amber-text: #92400e;
+      --amber-bg: #fef3c7;
+      --amber-bd: #d97706;
+      --red: #e11d48;
+      --red-text: #9f1239;
+      --red-bg: #ffe4e6;
+      --red-bd: #e11d48;
+      --purple: #7c3aed;
+      --purple-text: #5b21b6;
+      --purple-bg: #ede9fe;
+      --purple-bd: #7c3aed;
+      --orange: #ea580c;
+      --head-grad: linear-gradient(135deg, #ffffff, #e0f2fe);
+      --fa-god-bg: linear-gradient(135deg, #fef3c7, #ffffff);
+      --fa-auth-bg: linear-gradient(135deg, #e0f2fe, #ffffff);
+      --fa-ken-bg: #ffffff;
+      --prob-track: #e2e8f0;
+      --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    body.font-lv-1 { --font-scale: 1.12; }
+    body.font-lv-2 { --font-scale: 1.24; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      font-size: calc(14px * var(--font-scale));
+      line-height: 1.45;
+      overflow-x: hidden;
+      width: 100%;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    button, select, input {
+      font-family: inherit;
+    }
+
+    /* ===== ロック画面 ===== */
+    #lockScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
+      background: var(--bg-lock-grad);
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 22px 18px 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+    .lock-icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      margin: 0 auto 12px;
+      display: block;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+    .lock-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin: 0 0 4px;
+    }
+    .lock-sub {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+    .lock-input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+    .lock-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px var(--cyan-bg);
+    }
+    .lock-remember {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      color: var(--text-2);
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .lock-remember input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--cyan);
+    }
+    .lock-submit {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+    }
+    .lock-submit:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+    .lock-sub-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 9px;
+    }
+    .lock-aux-btn {
+      min-height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-2);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 8px;
+    }
+    .lock-error {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--red-text);
+      font-weight: 700;
+      min-height: 1.2em;
+    }
+    .lock-meta {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.73rem;
+      color: var(--text-sub);
+    }
+
+    /* ===== アプリ本体 ===== */
+    #appShell {
+      display: none;
+      min-height: 100vh;
+      padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px) + 20px);
+    }
+
+    /* ===== 省スペース固定ヘッダー ===== */
+    .m-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(6px + env(safe-area-inset-top, 0px)) 8px 6px;
+    }
+    .m-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+    .m-brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .m-brand-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+    .m-brand-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .m-brand-title {
+      font-size: 0.88rem;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .m-updated {
+      font-size: 0.62rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .m-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .m-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .m-btn:active { transform: scale(0.96); }
+    .m-btn-sm {
+      min-height: 32px;
+      min-width: 32px;
+      padding: 0 7px;
+      font-size: 0.72rem;
+    }
+    .m-btn-icon {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      min-height: 32px;
+      font-size: 0.86rem;
+    }
+    .m-btn-gold {
+      background: linear-gradient(135deg, #b45309, #d97706);
+      border-color: #fbbf24;
+      color: #fff;
+    }
+    .m-btn-cyan {
+      background: linear-gradient(135deg, #0369a1, #0284c7);
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    .m-btn-wide {
+      width: 100%;
+      min-height: 42px;
+      font-size: 0.88rem;
+    }
+
+    /* ===== レース選択エリア（WIN5/結果では自動非表示） ===== */
+    #raceNavWrap {
+      margin-top: 6px;
+    }
+    #raceNavWrap.hidden {
+      display: none;
+    }
+    .m-selector-row {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+    .m-select {
+      width: 100%;
+      min-width: 0;
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      height: 38px;
+    }
+    .m-race-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .m-race-strip {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      min-width: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .m-race-strip::-webkit-scrollbar { display: none; }
+    .m-rbtn {
+      min-width: 44px;
+      height: 35px;
+      padding: 0 7px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .m-rbtn.god {
+      border-color: var(--gold-bd);
+      color: var(--gold-text);
+      background: var(--gold-bg);
+    }
+    .m-rbtn.auth {
+      border-color: var(--cyan-bd);
+      color: var(--cyan-text);
+      background: var(--cyan-bg);
+    }
+    .m-rbtn.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: #7dd3fc;
+      color: #fff;
+      box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.35);
+    }
+    .m-rbtn.god.active {
+      background: linear-gradient(135deg, #b45309, #eab308);
+      border-color: #fef08a;
+      color: #0b1120;
+    }
+    .m-nav-arrow {
+      min-width: 32px;
+      height: 35px;
+      padding: 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ===== メイン領域 ===== */
+    .m-main {
+      padding: 9px 9px 18px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .m-tab-panel { display: none; }
+    .m-tab-panel.active { display: block; }
+
+    /* ===== カード・タグ ===== */
+    .m-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow-card);
+    }
+    .m-race-head {
+      background: var(--head-grad);
+      border: 1px solid var(--border-strong);
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow-card);
+    }
+    .m-race-head.sf-turf { border-left: 5px solid #10b981; }
+    .m-race-head.sf-dirt { border-left: 5px solid #f59e0b; }
+    .m-race-head.sf-jump { border-left: 5px solid #a78bfa; }
+    .m-race-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .m-race-name {
+      font-size: 1.06rem;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.3;
+    }
+    .m-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 7px;
+    }
+    .m-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-2);
+    }
+    .m-tag-gold { background: var(--gold-bg); border-color: var(--gold-bd); color: var(--gold-text); }
+    .m-tag-cyan { background: var(--cyan-bg); border-color: var(--cyan-bd); color: var(--cyan-text); }
+    .m-tag-green { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-text); }
+    .m-tag-amber { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-text); }
+    .m-tag-red { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-text); }
+    .m-tag-purple { background: var(--purple-bg); border-color: var(--purple-bd); color: var(--purple-text); }
+
+    /* ===== 最終権限＆厳選勝負ヒーローカード ===== */
+    .m-fa-box {
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      border: 1px solid var(--border);
+      background: var(--fa-ken-bg);
+      box-shadow: var(--shadow-card);
+    }
+    .m-fa-box.god {
+      background: var(--fa-god-bg);
+      border-color: var(--gold-bd);
+    }
+    .m-fa-box.auth {
+      background: var(--fa-auth-bg);
+      border-color: var(--cyan-bd);
+    }
+    .m-ds-strip {
+      margin-bottom: 7px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-bd);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--gold-text);
+    }
+    .m-fa-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .m-fa-title {
+      font-size: 0.94rem;
+      font-weight: 900;
+    }
+    .m-fa-honmei {
+      margin-top: 6px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .m-fa-honmei-name {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--gold-text);
+    }
+    .m-fa-note {
+      font-size: 0.78rem;
+      color: var(--text-2);
+      line-height: 1.45;
+      margin-top: 6px;
+    }
+    .m-ai-verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .m-ai-vchip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 36px;
+      padding: 5px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .m-ai-vchip.act {
+      border-color: var(--cyan-bd);
+      background: var(--cyan-bg);
+      color: var(--text);
+    }
+    .m-ai-vchip.strong {
+      border-color: var(--gold-bd);
+      background: var(--gold-bg);
+      color: var(--gold-text);
+    }
+    .m-ai-vchip.selected {
+      box-shadow: 0 0 0 2px var(--cyan);
+      color: var(--text);
+    }
+    .m-ai-vchip .vh {
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ===== AI視点チップ・横スクロールピル ===== */
+    .m-scroll-row {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 3px;
+      margin-bottom: 7px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .m-scroll-row::-webkit-scrollbar { display: none; }
+    .m-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-2);
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .m-pill.active {
+      background: var(--cyan-bg);
+      border-color: var(--cyan);
+      color: var(--text);
+    }
+    .m-pill.gold-active {
+      background: var(--gold-bg);
+      border-color: var(--gold-bd);
+      color: var(--gold-text);
+    }
+
+    /* ===== 並び替え & フィルタバー ===== */
+    .m-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .m-seg {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .m-seg-btn {
+      min-height: 32px;
+      padding: 0 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .m-seg-btn.active {
+      background: var(--cyan-bg);
+      color: var(--cyan-text);
+    }
+
+    /* ===== 枠番バッジ ===== */
+    .waku-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      border: 1px solid rgba(15, 23, 42, 0.28);
+    }
+    .waku-1 { background: #ffffff; color: #0f172a; border-color: #94a3b8; }
+    .waku-2 { background: #1e293b; color: #f8fafc; border-color: #475569; }
+    .waku-3 { background: #dc2626; color: #ffffff; border-color: #991b1b; }
+    .waku-4 { background: #2563eb; color: #ffffff; border-color: #1e40af; }
+    .waku-5 { background: #eab308; color: #0f172a; border-color: #a16207; }
+    .waku-6 { background: #16a34a; color: #ffffff; border-color: #166534; }
+    .waku-7 { background: #ea580c; color: #ffffff; border-color: #9a3412; }
+    .waku-8 { background: #ec4899; color: #ffffff; border-color: #9d174d; }
+
+    /* ===== 馬カード ===== */
+    .m-horse-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      margin-bottom: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .m-horse-card.mark-honmei {
+      border-color: var(--gold-bd);
+      box-shadow: inset 4px 0 0 #fbbf24, var(--shadow-card);
+    }
+    .m-horse-card.mark-taikou {
+      border-color: var(--cyan-bd);
+      box-shadow: inset 4px 0 0 #38bdf8, var(--shadow-card);
+    }
+    .m-horse-main {
+      padding: 10px 11px 7px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .m-mark-col {
+      width: 24px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .m-mark-honmei { color: #f59e0b; }
+    .m-mark-taikou { color: #0284c7; }
+    .m-mark-tanana { color: #ea580c; }
+    .m-mark-renka { color: var(--text-sub); }
+    .m-horse-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .m-horse-top {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .m-horse-name {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+    .m-horse-sub {
+      font-size: 0.74rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .m-horse-right {
+      text-align: right;
+      flex-shrink: 0;
+      min-width: 64px;
+    }
+    .m-odds-val {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--gold-text);
+      line-height: 1.15;
+    }
+    .m-ninki-val {
+      font-size: 0.7rem;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+    .m-ai-idx {
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: var(--cyan-text);
+    }
+    .m-prob-bar-wrap {
+      padding: 0 11px 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+    .m-prob-track {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--prob-track);
+      overflow: hidden;
+    }
+    .m-prob-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+    }
+    .m-horse-card.mark-honmei .m-prob-fill {
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+    }
+    .m-expand-hint {
+      font-size: 0.66rem;
+      color: var(--text-sub);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .m-horse-detail {
+      display: none;
+      padding: 10px 11px 12px;
+      background: var(--bg-detail);
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .m-horse-card.open .m-horse-detail {
+      display: block;
+    }
+    .m-5ai-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-bottom: 9px;
+    }
+    .m-5ai-cell {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 5px;
+      text-align: center;
+    }
+    .m-5ai-cell.top {
+      border-color: var(--gold-bd);
+      background: var(--gold-bg);
+    }
+    .m-5ai-cell .lbl {
+      font-size: 0.68rem;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+    .m-5ai-cell .val {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .m-5ai-cell.top .val {
+      color: var(--gold-text);
+    }
+    .m-stat-bars {
+      display: grid;
+      gap: 5px;
+      margin-bottom: 9px;
+    }
+    .m-stat-bar-row {
+      display: grid;
+      grid-template-columns: 38px 1fr 32px;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .m-stat-bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--prob-track);
+      overflow: hidden;
+    }
+    .m-stat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+    }
+    .m-past-item {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+    }
+    .m-past-item:last-child { border-bottom: none; }
+
+    /* ===== 買い目タブ ===== */
+    .m-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .m-stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      box-shadow: var(--shadow-card);
+    }
+    .m-stat-lbl {
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+    .m-stat-val {
+      font-size: 1.08rem;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+    .m-ticket-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-card);
+    }
+    .m-ticket-card.hit {
+      border-color: var(--green-bd);
+      background: var(--green-bg);
+    }
+
+    /* ===== 展開タブ ===== */
+    .m-pace-zone {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      margin-bottom: 7px;
+      box-shadow: var(--shadow-card);
+    }
+    .m-pace-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .m-pace-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--bg-detail);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .m-lap-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 90px;
+      padding-top: 12px;
+      overflow-x: auto;
+    }
+    .m-lap-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 1;
+      min-width: 26px;
+      height: 100%;
+      font-size: 0.65rem;
+      font-weight: 700;
+    }
+    .m-lap-rect {
+      width: 14px;
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      border-radius: 3px 3px 0 0;
+      margin: 2px 0;
+    }
+
+    /* ===== WIN5タブ ===== */
+    .m-w5-leg {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow-card);
+    }
+    .m-w5-horse-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 9px;
+      margin-top: 5px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-detail);
+      color: var(--text);
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-align: left;
+    }
+    .m-w5-horse-btn.selected {
+      background: var(--cyan-bg);
+      border-color: var(--cyan);
+      box-shadow: inset 4px 0 0 var(--cyan);
+    }
+
+    /* ===== ボトムナビ ===== */
+    .m-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.14);
+    }
+    .m-bnav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      height: var(--tab-h);
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .m-bnav-btn .ico {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+    .m-bnav-btn.active {
+      color: var(--cyan);
+    }
+
+    /* ===== ボトムシートモーダル ===== */
+    .m-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: var(--bg-backdrop);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .m-sheet-backdrop.open {
+      display: flex;
+    }
+    .m-sheet {
+      width: 100%;
+      max-width: 720px;
+      max-height: 85vh;
+      background: var(--bg-sheet);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 18px 18px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.35);
+    }
+    .m-sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 900;
+      font-size: 0.94rem;
+    }
+    .m-sheet-body {
+      padding: 12px 12px 22px;
+      overflow-y: auto;
+    }
+
+    .m-guide-step {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      margin-bottom: 7px;
+      font-size: 0.82rem;
+    }
+    .m-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--cyan-bg);
+      border: 1px solid var(--cyan);
+      color: var(--cyan-text);
+      font-weight: 900;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .m-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px) + 12px);
+      transform: translateX(-50%);
+      z-index: 90;
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+      color: #f8fafc;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: none;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .m-toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <!-- ===== ロック画面 ===== -->
+  <div id="lockScreen">
+    <form id="unlockForm" class="lock-card" autocomplete="off">
+      <img src="./icons/icon-192.png" alt="TFJV Pro AI" class="lock-icon" />
+      <h1 class="lock-title">TFJV Pro AI</h1>
+      <div class="lock-sub">暗号化データ保護モード（AES-256）／ パスコードを入力</div>
+      <input id="passcodeInput" class="lock-input" type="password" inputmode="text" placeholder="パスコード" required />
+      <label class="lock-remember">
+        <input id="rememberPassCheckbox" type="checkbox" checked />
+        <span>この端末に記憶する（次回自動起動）</span>
+      </label>
+      <button id="unlockBtn" class="lock-submit" type="submit">🔓 ロック解除して開く</button>
+      <div class="lock-sub-actions">
+        <button id="lockReloadBtn" class="lock-aux-btn" type="button">🔄 最新データ確認</button>
+        <button id="lockIconGuideBtn" class="lock-aux-btn" type="button">📱 アイコン追加</button>
+      </div>
+      <div id="lockError" class="lock-error"></div>
+      <div id="lockMeta" class="lock-meta">データ確認中...</div>
+    </form>
+  </div>
+
+  <!-- ===== アプリ本体 ===== -->
+  <div id="appShell">
+    <header class="m-header">
+      <div class="m-head-top">
+        <div class="m-brand">
+          <img src="./icons/icon-192.png" alt="" class="m-brand-ico" />
+          <div class="m-brand-text">
+            <span class="m-brand-title">競馬AI</span>
+            <span id="mobileUpdatedLabel" class="m-updated"></span>
+          </div>
+        </div>
+        <div class="m-head-actions">
+          <button id="openShobuSheetBtn" class="m-btn m-btn-gold m-btn-sm" type="button">⚡勝負<span id="shobuCountBadge"></span></button>
+          <button id="toggleThemeBtn" class="m-btn m-btn-icon" type="button" title="明暗テーマ切替" aria-label="明暗テーマ切替">☀️</button>
+          <button id="toggleFontBtn" class="m-btn m-btn-sm" type="button" title="文字サイズ切替" aria-label="文字サイズ切替">文字</button>
+          <button id="openIconGuideBtn" class="m-btn m-btn-icon" type="button" title="ホーム画面にアイコン追加" aria-label="ホーム画面にアイコン追加">📱</button>
+          <button id="refreshDataBtn" class="m-btn m-btn-icon" type="button" title="最新データを再読込" aria-label="最新データを再読込">🔄</button>
+          <button id="lockAppBtn" class="m-btn m-btn-icon" type="button" title="ロック画面に戻る" aria-label="ロック画面に戻る">🔒</button>
+        </div>
+      </div>
+
+      <div id="raceNavWrap">
+        <div class="m-selector-row">
+          <select id="dateSelect" class="m-select" aria-label="開催日"></select>
+          <select id="venueSelect" class="m-select" aria-label="開催場"></select>
+        </div>
+        <div class="m-race-bar">
+          <button id="prevRaceBtn" class="m-nav-arrow" type="button" aria-label="前のレース">◀</button>
+          <div id="raceStrip" class="m-race-strip"></div>
+          <button id="nextRaceBtn" class="m-nav-arrow" type="button" aria-label="次のレース">▶</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="m-main">
+      <section id="tab-shutuba" class="m-tab-panel active"></section>
+      <section id="tab-betting" class="m-tab-panel"></section>
+      <section id="tab-pace" class="m-tab-panel"></section>
+      <section id="tab-win5" class="m-tab-panel"></section>
+      <section id="tab-results" class="m-tab-panel"></section>
+    </main>
+
+    <nav class="m-bottom-nav" aria-label="メインメニュー">
+      <button class="m-bnav-btn active" data-tab="shutuba" type="button"><span class="ico">📋</span><span>出馬表</span></button>
+      <button class="m-bnav-btn" data-tab="betting" type="button"><span class="ico">🎯</span><span>買い目</span></button>
+      <button class="m-bnav-btn" data-tab="pace" type="button"><span class="ico">🏇</span><span>展開血統</span></button>
+      <button class="m-bnav-btn" data-tab="win5" type="button"><span class="ico">🏆</span><span>WIN5</span></button>
+      <button class="m-bnav-btn" data-tab="results" type="button"><span class="ico">🏁</span><span>結果収支</span></button>
+    </nav>
+  </div>
+
+  <!-- ===== 勝負レース一覧シート ===== -->
+  <div id="shobuSheet" class="m-sheet-backdrop" role="dialog" aria-modal="true">
+    <div class="m-sheet">
+      <div class="m-sheet-head">
+        <span id="shobuSheetTitle">⚡ 勝負レース一覧</span>
+        <button id="closeShobuSheetBtn" class="m-btn m-btn-sm" type="button">✕ 閉じる</button>
+      </div>
+      <div id="shobuSheetBody" class="m-sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- ===== ホーム画面アイコン追加ガイドシート ===== -->
+  <div id="iconGuideSheet" class="m-sheet-backdrop" role="dialog" aria-modal="true">
+    <div class="m-sheet">
+      <div class="m-sheet-head">
+        <span>📱 ホーム画面にアイコンを追加</span>
+        <button id="closeIconGuideBtn" class="m-btn m-btn-sm" type="button">✕ 閉じる</button>
+      </div>
+      <div id="iconGuideBody" class="m-sheet-body">
+        <div style="text-align:center;margin-bottom:12px;">
+          <img src="./icons/icon-192.png" alt="TFJV Pro AI アイコン" style="width:86px;height:86px;border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,0.3);" />
+          <div style="font-size:0.95rem;font-weight:900;margin-top:7px;">競馬AI（TFJV Pro AI）</div>
+          <div style="font-size:0.75rem;color:var(--text-sub);margin-top:2px;">ホーム画面に追加すると、全画面アプリのように1タップで開けます</div>
+        </div>
+        <div id="pwaInstallStatusBox" style="margin-bottom:10px;"></div>
+        <button id="pwaNativeInstallBtn" class="m-btn m-btn-cyan m-btn-wide" type="button" style="display:none;margin-bottom:10px;">📲 ワンタップでホーム画面に追加</button>
+
+        <div style="font-size:0.84rem;font-weight:900;color:var(--cyan-text);margin:10px 0 6px;">🍎 iPhone（Safari）の場合</div>
+        <div class="m-guide-step"><span class="m-step-num">1</span><div>Safari でこのページを開き、画面下の<strong>共有ボタン（□に↑）</strong>をタップします。</div></div>
+        <div class="m-guide-step"><span class="m-step-num">2</span><div>メニューを少し下にスクロールして<strong>「ホーム画面に追加」</strong>→ 右上の<strong>「追加」</strong>を押せば完了です！</div></div>
+
+        <div style="font-size:0.84rem;font-weight:900;color:var(--green-text);margin:12px 0 6px;">🤖 Android（Chrome）の場合</div>
+        <div class="m-guide-step"><span class="m-step-num">1</span><div>Chrome 右上のメニュー<strong>（︙）</strong>をタップします。</div></div>
+        <div class="m-guide-step"><span class="m-step-num">2</span><div><strong>「アプリをインストール」</strong>または<strong>「ホーム画面に追加」</strong>を選べば専用アイコンが追加されます！</div></div>
+
+        <button id="copyAppUrlBtn" class="m-btn m-btn-wide" type="button" style="margin-top:10px;">📋 このアプリのURLをコピー</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBar" class="m-toast"></div>
+
+  <script>
+    (() => {
+      const BUILD_VER = "20261228004519";
+      const PASS_STORE_KEY = "tfjv_pwa_saved_pass_v1";
+      const FAV_KEY = "tfjv_mobile_fav_horses_v1";
+      const THEME_KEY = "tfjv_mobile_theme_v1";
+      const FONT_LEVEL_KEY = "tfjv_mobile_font_level_v1";
+      const FONT_LABELS = ["標準", "大", "特大"];
+
+      const lockScreen = document.getElementById("lockScreen");
+      const appShell = document.getElementById("appShell");
+      const unlockForm = document.getElementById("unlockForm");
+      const passcodeInput = document.getElementById("passcodeInput");
+      const rememberPassCheckbox = document.getElementById("rememberPassCheckbox");
+      const unlockBtn = document.getElementById("unlockBtn");
+      const lockError = document.getElementById("lockError");
+      const lockMeta = document.getElementById("lockMeta");
+      const metaThemeColor = document.getElementById("metaThemeColor");
+
+      const loadJsonStorage = (key, fallback) => {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      };
+      const saveJsonStorage = (key, val) => {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+      };
+
+      const showToast = (msg) => {
+        const el = document.getElementById("toastBar");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.remove("show"), 2600);
+      };
+
+      const copyText = async (text) => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch {}
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        } catch {
+          return false;
+        }
+      };
+
+      // テーマ適用（ダーク / 屋外ライト）
+      const applyTheme = (theme) => {
+        const isLight = theme === "light";
+        document.body.classList.toggle("theme-light", isLight);
+        const btn = document.getElementById("toggleThemeBtn");
+        if (btn) btn.textContent = isLight ? "🌙" : "☀️";
+        if (metaThemeColor) metaThemeColor.setAttribute("content", isLight ? "#ffffff" : "#0b1120");
+      };
+      let currentTheme = loadJsonStorage(THEME_KEY, "dark");
+      applyTheme(currentTheme);
+
+      // 文字サイズ 3段階（0: 標準, 1: 大, 2: 特大）
+      const applyFontLevel = (lv) => {
+        const n = ((Number(lv) || 0) % 3 + 3) % 3;
+        document.body.classList.toggle("font-lv-1", n === 1);
+        document.body.classList.toggle("font-lv-2", n === 2);
+        const btn = document.getElementById("toggleFontBtn");
+        if (btn) btn.textContent = FONT_LABELS[n];
+        return n;
+      };
+      let currentFontLevel = applyFontLevel(loadJsonStorage(FONT_LEVEL_KEY, 0));
+
+      // PWA インストールプロンプト捕捉（Android Chrome向け）
+      let deferredInstallPrompt = null;
+      const isStandaloneMode = () =>
+        (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+        window.navigator.standalone === true;
+
+      const updateIconGuideStatus = () => {
+        const statusBox = document.getElementById("pwaInstallStatusBox");
+        const installBtn = document.getElementById("pwaNativeInstallBtn");
+        if (!statusBox || !installBtn) return;
+        if (isStandaloneMode()) {
+          statusBox.innerHTML = `<div class="m-tag m-tag-green" style="width:100%;justify-content:center;padding:8px 10px;font-size:0.8rem;">✅ ホーム画面アプリとして起動中です</div>`;
+          installBtn.style.display = "none";
+        } else if (deferredInstallPrompt) {
+          statusBox.innerHTML = "";
+          installBtn.style.display = "inline-flex";
+        } else {
+          statusBox.innerHTML = "";
+          installBtn.style.display = "none";
+        }
+      };
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updateIconGuideStatus();
+      });
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        updateIconGuideStatus();
+        showToast("📱 ホーム画面にアイコンを追加しました！");
+      });
+
+      const openIconGuide = () => {
+        updateIconGuideStatus();
+        document.getElementById("iconGuideSheet").classList.add("open");
+      };
+      document.getElementById("lockIconGuideBtn").addEventListener("click", openIconGuide);
+      document.getElementById("openIconGuideBtn").addEventListener("click", openIconGuide);
+      document.getElementById("closeIconGuideBtn").addEventListener("click", () => {
+        document.getElementById("iconGuideSheet").classList.remove("open");
+      });
+      document.getElementById("iconGuideSheet").addEventListener("click", (e) => {
+        if (e.target.id === "iconGuideSheet") document.getElementById("iconGuideSheet").classList.remove("open");
+      });
+      document.getElementById("pwaNativeInstallBtn").addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        try {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+        } catch {}
+        deferredInstallPrompt = null;
+        updateIconGuideStatus();
+      });
+      document.getElementById("copyAppUrlBtn").addEventListener("click", async () => {
+        const cleanUrl = location.origin + location.pathname;
+        showToast((await copyText(cleanUrl)) ? "📋 アプリURLをコピーしました" : "コピーに失敗しました");
+      });
+
+      // Service Worker 登録
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
+      let cachedEncryptedBytes = null;
+      const fetchEncryptedBytes = async (forceRefresh = false) => {
+        if (cachedEncryptedBytes && !forceRefresh) return cachedEncryptedBytes;
+        const bust = forceRefresh ? Date.now() : BUILD_VER;
+        const resp = await fetch(`./data.enc.bin?v=${encodeURIComponent(bust)}`, { cache: "no-store" });
+        if (!resp.ok) throw new Error(`暗号化データの取得に失敗しました (HTTP ${resp.status})`);
+        cachedEncryptedBytes = new Uint8Array(await resp.arrayBuffer());
+        return cachedEncryptedBytes;
+      };
+
+      const fetchMetaInfo = async (forceRefresh = false) => {
+        try {
+          const bust = forceRefresh ? Date.now() : BUILD_VER;
+          const r = await fetch(`./meta.json?v=${encodeURIComponent(bust)}`, { cache: "no-store" });
+          if (r.ok) {
+            const m = await r.json();
+            lockMeta.textContent = `最終更新: ${m.generatedLabel || ""} ／ ${m.raceCount || 0}R / WIN5 ${m.win5Count || 0}開催`;
+            return m;
+          }
+        } catch {}
+        lockMeta.textContent = `ビルド: ${BUILD_VER}`;
+        return null;
+      };
+
+      const gunzipBytes = async (gzBytes) => {
+        if (typeof DecompressionStream === "undefined") {
+          throw new Error("このブラウザは GZip 解凍 (DecompressionStream) に非対応です。最新の Safari / Chrome で開いてください。");
+        }
+        const stream = new Blob([gzBytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+        return await new Response(stream).text();
+      };
+
+      const decryptMobilePayload = async (bytes, passcode) => {
+        if (!window.crypto || !window.crypto.subtle) {
+          throw new Error("Web Crypto API が利用できません（https:// または localhost で開いてください）");
+        }
+        if (!(bytes instanceof Uint8Array) || bytes.length < 84) {
+          throw new Error("暗号化データの形式が不正です");
+        }
+        const magic = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]);
+        if (magic !== "TFJ1") {
+          throw new Error("暗号化ヘッダーが一致しません");
+        }
+        const salt = bytes.slice(4, 20);
+        const iv = bytes.slice(20, 36);
+        const mac = bytes.slice(36, 68);
+        const ciphertext = bytes.slice(68);
+
+        const signedData = new Uint8Array(36 + ciphertext.length);
+        signedData.set(bytes.slice(0, 36), 0);
+        signedData.set(ciphertext, 36);
+
+        const enc = new TextEncoder();
+        const baseKey = await crypto.subtle.importKey("raw", enc.encode(passcode), "PBKDF2", false, ["deriveBits"]);
+        const bits = await crypto.subtle.deriveBits(
+          { name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" },
+          baseKey,
+          512
+        );
+        const rawBits = new Uint8Array(bits);
+        const aesKeyBytes = rawBits.slice(0, 32);
+        const macKeyBytes = rawBits.slice(32, 64);
+
+        const macKey = await crypto.subtle.importKey("raw", macKeyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+        const macOk = await crypto.subtle.verify("HMAC", macKey, mac, signedData);
+        if (!macOk) {
+          throw new Error("パスコードが正しくありません");
+        }
+
+        const aesKey = await crypto.subtle.importKey("raw", aesKeyBytes, { name: "AES-CBC" }, false, ["decrypt"]);
+        const plainGzBuf = await crypto.subtle.decrypt({ name: "AES-CBC", iv }, aesKey, ciphertext);
+        const jsonStr = await gunzipBytes(new Uint8Array(plainGzBuf));
+        return JSON.parse(jsonStr);
+      };
+
+      let appBooted = false;
+      let activePasscode = "";
+      let currentDataRef = null;
+      let rerenderAppFn = null;
+
+      const bootKeibaApp = (DATA) => {
+        if (!DATA || !Array.isArray(DATA.races) || DATA.races.length === 0) {
+          throw new Error("復号データにレース情報が含まれていません");
+        }
+        currentDataRef = DATA;
+        window.MOBILE_KEIBA_DATA = DATA;
+        lockScreen.style.display = "none";
+        appShell.style.display = "block";
+        if (appBooted && rerenderAppFn) {
+          rerenderAppFn(DATA);
+          return;
+        }
+        appBooted = true;
+
+        const AI_LIST = [
+          { key: "fa", label: "👑最終権限", short: "最終", idxPos: -1 },
+          { key: "kanzaki", label: "🛡️神崎", short: "神崎", idxPos: 0 },
+          { key: "misaki", label: "🌸美咲", short: "美咲", idxPos: 1 },
+          { key: "kurosu", label: "🔥黒須", short: "黒須", idxPos: 2 },
+          { key: "himuro", label: "🧊氷室", short: "氷室", idxPos: 3 },
+          { key: "kujo", label: "🔮九条", short: "九条", idxPos: 4 },
+          { key: "kameya", label: "🐢亀谷", short: "亀谷", idxPos: 5 }
+        ];
+        const BET_TYPE_LABELS = {
+          tansho: "単勝",
+          fukusho: "複勝",
+          umaren: "馬連",
+          wide: "ワイド",
+          umatan: "馬単",
+          sanrenpuku: "3連複",
+          sanrentan: "3連単"
+        };
+
+        const state = {
+          tab: "shutuba",
+          date: "",
+          venue: "",
+          raceId: "",
+          aiView: "fa",
+          sortMode: "ai", // "ai" | "umaban" | "ninki"
+          betPersona: "fa",
+          betType: "umaren",
+          betBudget: 5000,
+          betAlloc: "tilt",
+          favOnly: false,
+          favHorses: loadJsonStorage(FAV_KEY, {}),
+          openHorses: {},
+          win5Ymd: "",
+          win5Budget: 4800,
+          win5ManualByYmd: {},
+          resultsDate: "",
+          resultsVenue: ""
+        };
+
+        const esc = (s) =>
+          String(s == null ? "" : s)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+
+        let races = [];
+        let dates = [];
+        let win5List = [];
+
+        const syncDataContext = (nextData) => {
+          currentDataRef = nextData;
+          races = nextData.races || [];
+          dates = Array.from(new Set(races.map((r) => r.d).filter(Boolean))).sort().reverse();
+          if (!dates.includes(state.date)) {
+            const firstOpenDate = dates.find((d) => races.some((r) => r.d === d && !r.fin));
+            state.date = firstOpenDate || dates[0] || "";
+          }
+          if (!dates.includes(state.resultsDate)) {
+            state.resultsDate = dates.find((d) => races.some((r) => r.d === d && r.fin)) || state.date;
+          }
+          win5List = Array.isArray(nextData.win5) ? nextData.win5 : [];
+          if (win5List.length > 0 && !win5List.some((w) => w.ymd === state.win5Ymd)) {
+            state.win5Ymd = win5List[0].ymd;
+          }
+          document.getElementById("mobileUpdatedLabel").textContent = nextData.generatedLabel || "";
+        };
+
+        const getRacesForDate = (d) =>
+          races
+            .filter((r) => r.d === d)
+            .filter((r) => !state.favOnly || (r.horses || []).some((h) => state.favHorses[h.k || h.n]))
+            .sort((a, b) => String(a.vCd || "").localeCompare(String(b.vCd || "")) || Number(a.rNum) - Number(b.rNum));
+
+        const ensureSelectionValid = () => {
+          let dayRaces = getRacesForDate(state.date);
+          if (dayRaces.length === 0 && state.favOnly) {
+            dayRaces = races.filter((r) => r.d === state.date);
+          }
+          const venues = Array.from(new Set(dayRaces.map((r) => r.v).filter(Boolean)));
+          if (!venues.includes(state.venue)) state.venue = venues[0] || "";
+          const venueRaces = dayRaces.filter((r) => r.v === state.venue);
+          if (!venueRaces.some((r) => r.id === state.raceId)) {
+            const mainR = venueRaces.find((r) => Number(r.rNum) === 11) || venueRaces[0];
+            state.raceId = mainR ? mainR.id : "";
+          }
+        };
+
+        const getCurrentRace = () => races.find((r) => r.id === state.raceId) || races[0];
+
+        const updateHeaderMode = () => {
+          const raceNavWrap = document.getElementById("raceNavWrap");
+          const hideRaceNav = state.tab === "win5" || state.tab === "results";
+          raceNavWrap.classList.toggle("hidden", hideRaceNav);
+        };
+
+        const renderSelectors = () => {
+          updateHeaderMode();
+          ensureSelectionValid();
+
+          const dateSelect = document.getElementById("dateSelect");
+          dateSelect.innerHTML = dates
+            .map((d) => {
+              const list = races.filter((r) => r.d === d);
+              const godCnt = list.filter((r) => r.fa && r.fa.isGod).length;
+              const finCnt = list.filter((r) => r.fin).length;
+              const tag = finCnt === list.length ? "確定" : godCnt > 0 ? `⚡${godCnt}` : "予想";
+              return `<option value="${esc(d)}" ${d === state.date ? "selected" : ""}>${esc(d)} (${list.length}R/${tag})</option>`;
+            })
+            .join("");
+
+          let dayRaces = getRacesForDate(state.date);
+          if (dayRaces.length === 0 && state.favOnly) dayRaces = [];
+
+          const dsList = (currentDataRef && currentDataRef.dailyShobu && currentDataRef.dailyShobu[state.date]) || [];
+          const shobuIds = new Set(races.filter((r) => r.d === state.date && r.fa && !r.fa.isKen).map((r) => r.id));
+          dsList.forEach((x) => { if (x && x.id) shobuIds.add(x.id); });
+          document.getElementById("shobuCountBadge").textContent = shobuIds.size > 0 ? `(${shobuIds.size})` : "";
+
+          const venues = Array.from(new Set(dayRaces.map((r) => r.v).filter(Boolean)));
+          const venueSelect = document.getElementById("venueSelect");
+          if (venues.length > 0) {
+            venueSelect.disabled = false;
+            venueSelect.innerHTML = venues
+              .map((v) => {
+                const cnt = dayRaces.filter((r) => r.v === v).length;
+                return `<option value="${esc(v)}" ${v === state.venue ? "selected" : ""}>${esc(v)} (${cnt}R)</option>`;
+              })
+              .join("");
+          } else {
+            venueSelect.disabled = true;
+            venueSelect.innerHTML = `<option value="">★該当なし</option>`;
+          }
+
+          const venueRaces = dayRaces.filter((r) => r.v === state.venue);
+          const strip = document.getElementById("raceStrip");
+          strip.innerHTML = venueRaces
+            .map((r) => {
+              const hasAiAct = r.aiVerdicts && Object.values(r.aiVerdicts).some((v) => v && !v.isKen);
+              const cls = [
+                "m-rbtn",
+                r.fa && r.fa.isGod ? "god" : (r.fa && !r.fa.isKen) || r.dailyShobu ? "auth" : "",
+                r.id === state.raceId ? "active" : ""
+              ].filter(Boolean).join(" ");
+              const prefix = r.fa && r.fa.isGod ? "⚡" : r.fa && !r.fa.isKen ? "👑" : r.dailyShobu ? "🔥" : hasAiAct ? "•" : "";
+              return `<button type="button" class="${cls}" data-rid="${esc(r.id)}">${prefix}${r.rNum}R</button>`;
+            })
+            .join("");
+
+          const activeBtn = strip.querySelector(".m-rbtn.active");
+          if (activeBtn && activeBtn.scrollIntoView) {
+            activeBtn.scrollIntoView({ block: "nearest", inline: "center" });
+          }
+        };
+
+        const markClass = (mk) => (mk === "◎" ? "m-mark-honmei" : mk === "○" ? "m-mark-taikou" : mk === "▲" ? "m-mark-tanana" : "m-mark-renka");
+
+        const getHorseMarkForView = (h, race, aiKey) => {
+          if (aiKey === "fa") return (race.fa && race.fa.marks && race.fa.marks[String(h.u)]) || "";
+          const aiMeta = AI_LIST.find((x) => x.key === aiKey);
+          if (!aiMeta || aiMeta.idxPos < 0) return "";
+          const rk = Number((h.rnk && h.rnk[aiMeta.idxPos]) || 99);
+          return rk === 1 ? "◎" : rk === 2 ? "○" : rk === 3 ? "▲" : rk <= 5 ? "△" : rk === 6 ? "☆" : "";
+        };
+
+        const getSortedHorsesForView = (race, aiKey, sortMode) => {
+          const list = [...(race.horses || [])];
+          if (sortMode === "umaban") {
+            return list.sort((a, b) => Number(a.u) - Number(b.u));
+          }
+          if (sortMode === "ninki") {
+            return list.sort((a, b) => {
+              const na = Number(a.nk || 99);
+              const nb = Number(b.nk || 99);
+              if (na !== nb) return na - nb;
+              return Number(a.od || 999) - Number(b.od || 999);
+            });
+          }
+          if (aiKey === "fa") {
+            const ord = (mk) => (mk === "◎" ? 0 : mk === "○" ? 1 : mk === "▲" ? 2 : mk === "△" ? 3 : mk === "☆" ? 4 : 9);
+            return list.sort((a, b) => {
+              const ma = ord(getHorseMarkForView(a, race, "fa"));
+              const mb = ord(getHorseMarkForView(b, race, "fa"));
+              if (ma !== mb) return ma - mb;
+              return Number(b.wp || 0) - Number(a.wp || 0);
+            });
+          }
+          const aiMeta = AI_LIST.find((x) => x.key === aiKey);
+          const pos = aiMeta ? aiMeta.idxPos : 2;
+          return list.sort((a, b) => Number((a.rnk && a.rnk[pos]) || 99) - Number((b.rnk && b.rnk[pos]) || 99));
+        };
+
+        const surfaceMeta = (sf) => {
+          const s = String(sf || "");
+          if (s.includes("障")) return { cls: "sf-jump", tag: "m-tag-purple" };
+          if (s.includes("ダ")) return { cls: "sf-dirt", tag: "m-tag-amber" };
+          return { cls: "sf-turf", tag: "m-tag-green" };
+        };
+
+        const renderShutubaTab = (race) => {
+          const el = document.getElementById("tab-shutuba");
+          if (!race) {
+            el.innerHTML = `<div class="m-card">対象レースがありません。</div>`;
+            return;
+          }
+          const fa = race.fa || {};
+          const av = race.aiVerdicts || {};
+          const sf = surfaceMeta(race.sf);
+
+          const aiVerdictChips = [
+            ["kanzaki", "🛡️神崎"],
+            ["misaki", "🌸美咲"],
+            ["kurosu", "🔥黒須"],
+            ["himuro", "🧊氷室"],
+            ["kujo", "🔮九条"],
+            ["kameya", "🐢亀谷"]
+          ].map(([k, nm]) => {
+            const v = av[k];
+            const isSel = state.aiView === k;
+            if (!v || v.isKen) {
+              return `<button type="button" class="m-ai-vchip ${isSel ? "selected" : ""}" data-aiview="${k}"><span>${nm}</span><span>見送り</span></button>`;
+            }
+            const strong = v.mult >= 2 ? "strong" : "act";
+            return `<button type="button" class="m-ai-vchip ${strong} ${isSel ? "selected" : ""}" data-aiview="${k}"><span>${nm}</span><span class="vh">◎${v.u} ${esc(v.n.slice(0, 4))}</span></button>`;
+          }).join("");
+
+          const hasAnyAiActive = Object.values(av).some((v) => v && !v.isKen);
+          const faCls = fa.isGod ? "god" : (!fa.isKen || race.dailyShobu) ? "auth" : "ken";
+          const dsBanner = race.dailyShobu
+            ? `<div class="m-ds-strip">🔥 厳選勝負：${esc(race.dailyShobu.tierLabel || race.dailyShobu.tier)} ／ ◎[${race.dailyShobu.u}]${esc(race.dailyShobu.n)} (${Number(race.dailyShobu.od || 0).toFixed(1)}倍・信頼${race.dailyShobu.conf}%)</div>`
+            : "";
+          const faHeadline = !fa.isKen
+            ? (fa.label || "👑 最終権限承認")
+            : hasAnyAiActive
+            ? `⚔️ 個別AI参戦あり（${fa.label || "最終権限は見送り"}）`
+            : (fa.label || "5AI最終権限評価");
+
+          const honmeiBox = fa.honmeiU
+            ? `<div class="m-fa-honmei">
+                <div>
+                  <div class="m-fa-honmei-name">◎ [${fa.honmeiU}] ${esc(fa.honmeiName || "")}</div>
+                  <div style="font-size:0.72rem;color:var(--text-sub);font-weight:700;">勝率 ${Number(fa.prob || 0).toFixed(1)}% ／ EV ${Number(fa.ev || 0).toFixed(2)}</div>
+                </div>
+                <button type="button" class="m-btn m-btn-cyan m-btn-sm" id="jumpToBettingBtn">🎯 買い目を見る</button>
+              </div>`
+            : "";
+
+          const resBanner =
+            race.res && Array.isArray(race.res.top3) && race.res.top3.length > 0
+              ? `<div class="m-card" style="border-color:var(--green-bd);background:var(--green-bg);">
+                  <div style="font-weight:900;color:var(--green-text);margin-bottom:3px;">🏁 確定着順</div>
+                  <div style="font-size:0.84rem;font-weight:700;">${race.res.top3.map((t, i) => `${i + 1}着 [${t.u}]${esc(t.n)} (${t.nk}人 ${Number(t.od || 0).toFixed(1)}倍)`).join(" ／ ")}</div>
+                </div>`
+              : "";
+
+          const aiChipsHtml = AI_LIST.map((a) => `<button type="button" class="m-pill ${state.aiView === a.key ? "active" : ""}" data-aiview="${a.key}">${a.label}</button>`).join("");
+
+          const sorted = getSortedHorsesForView(race, state.aiView, state.sortMode);
+          const maxWp = Math.max(15, ...sorted.map((x) => Number(x.wp || 0)));
+
+          const horseCards = sorted.map((h) => {
+            const mk = getHorseMarkForView(h, race, state.aiView);
+            const isOpen = Boolean(state.openHorses[race.id + "_" + h.u]);
+            const favKey = h.k || h.n;
+            const isFav = Boolean(state.favHorses[favKey]);
+            const cardCls = ["m-horse-card", mk === "◎" ? "mark-honmei" : mk === "○" ? "mark-taikou" : "", isOpen ? "open" : ""].filter(Boolean).join(" ");
+            const finBadge = Number(h.fin) > 0 ? `<span class="m-tag ${Number(h.fin) === 1 ? "m-tag-gold" : Number(h.fin) <= 3 ? "m-tag-green" : ""}">${h.fin}着</span>` : "";
+            const chkBadge = (h.chk || isFav) ? `<span class="m-tag m-tag-gold">★</span>` : "";
+            const wpPct = Math.max(2, Math.min(100, Math.round((Number(h.wp || 0) / maxWp) * 100)));
+
+            const idxArr = h.idx || [];
+            const maxIdx = Math.max(...idxArr.map((x) => Number(x || 0)));
+            const aiLabels = ["🛡️神崎", "🌸美咲", "🔥黒須", "🧊氷室", "🔮九条", "🐢亀谷"];
+            const aiCells = aiLabels.map((lbl, i) => {
+              const val = Number(idxArr[i] || 0);
+              const isTop = maxIdx > 0 && Math.abs(val - maxIdx) < 0.05;
+              return `<div class="m-5ai-cell ${isTop ? "top" : ""}"><div class="lbl">${lbl}</div><div class="val">${val.toFixed(1)}</div></div>`;
+            }).join("");
+
+            const statBar = (label, v) => {
+              const n = Math.max(0, Math.min(100, Number(v || 0)));
+              return `<div class="m-stat-bar-row"><span>${label}</span><div class="m-stat-bar-track"><div class="m-stat-bar-fill" style="width:${n}%"></div></div><span style="text-align:right;">${n || "-"}</span></div>`;
+            };
+
+            const pastHtml = Array.isArray(h.past) && h.past.length > 0
+              ? h.past.map((p) => {
+                  const pCls = p.fin === 1 ? "m-tag-gold" : p.fin >= 2 && p.fin <= 3 ? "m-tag-green" : "";
+                  return `<div class="m-past-item"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.d)} ${esc(p.v)}${esc(p.dist)} ${esc(p.rn)}</span><span style="flex-shrink:0;display:flex;align-items:center;gap:4px;"><span class="m-tag ${pCls}">${p.fin ? p.fin + "着" : "-"}</span><span style="color:var(--text-sub);">${p.pop || "-"}人/上${p.l3f || "-"}</span></span></div>`;
+                }).join("")
+              : `<div style="color:var(--text-sub);font-size:0.75rem;">直近走データなし</div>`;
+
+            const tagsHtml = Array.isArray(h.tags) && h.tags.length > 0
+              ? `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;">${h.tags.map((t) => `<span class="m-tag m-tag-cyan">${esc(t)}</span>`).join("")}</div>`
+              : "";
+
+            return `
+              <div class="${cardCls}" data-uhid="${race.id}_${h.u}">
+                <div class="m-horse-main" data-toggle-horse="${h.u}">
+                  <div class="m-mark-col ${markClass(mk)}">${esc(mk || "・")}</div>
+                  <span class="waku-badge waku-${h.w || 1}">${h.u}</span>
+                  <div class="m-horse-info">
+                    <div class="m-horse-top"><span class="m-horse-name">${esc(h.n)}</span>${finBadge}${chkBadge}</div>
+                    <div class="m-horse-sub"><span>${esc(h.jk)} ${h.ft}k</span><span>${esc(h.s)}</span>${h.style ? `<span>${esc(h.style)}</span>` : ""}${h.trEval ? `<span>調:${esc(h.trEval)}</span>` : ""}</div>
+                  </div>
+                  <div class="m-horse-right">
+                    <div class="m-odds-val">${Number(h.od || 0).toFixed(1)}<span style="font-size:0.68rem;">倍</span></div>
+                    <div class="m-ninki-val">${h.nk || "-"}人気</div>
+                    <div class="m-ai-idx">勝${Number(h.wp || 0).toFixed(1)}%</div>
+                  </div>
+                </div>
+                <div class="m-prob-bar-wrap" data-toggle-horse="${h.u}">
+                  <div class="m-prob-track"><div class="m-prob-fill" style="width:${wpPct}%"></div></div>
+                  <span class="m-expand-hint">${isOpen ? "▲ 閉じる" : "▼ 詳細"}</span>
+                </div>
+                <div class="m-horse-detail">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+                    <span style="color:var(--text-sub);font-weight:700;">厩舎: <strong style="color:var(--text)">${esc(h.tr || "-")}</strong> ／ 単EV: <strong style="color:${Number(h.ev) >= 1 ? "var(--gold-text)" : "var(--text-2)"}">${Number(h.ev || 0).toFixed(2)}</strong></span>
+                    <button type="button" class="m-btn m-btn-sm ${isFav ? "m-btn-gold" : ""}" data-fav-key="${esc(favKey)}">${isFav ? "★お気に入り済" : "☆お気に入り"}</button>
+                  </div>
+                  ${tagsHtml}
+                  <div class="m-5ai-grid">${aiCells}</div>
+                  <div class="m-stat-bars">
+                    ${statBar("能力", h.ab)}
+                    ${statBar("時計", h.sp)}
+                    ${statBar("調教", h.tg)}
+                    ${statBar("血統", h.pg)}
+                    ${statBar("騎手", h.js)}
+                  </div>
+                  <div style="font-size:0.76rem;color:var(--text-2);margin-bottom:7px;line-height:1.5;">
+                    血統: <strong>${esc(h.sire || "-")}</strong> × ${esc(h.bms || "-")}
+                    ${h.trTxt ? `<br/>調教: ${esc(h.trTxt)}` : ""}
+                  </div>
+                  <div style="font-weight:900;color:var(--cyan-text);font-size:0.76rem;margin-bottom:3px;">直近走</div>
+                  ${pastHtml}
+                </div>
+              </div>`;
+          }).join("");
+
+          el.innerHTML = `
+            <div class="m-race-head ${sf.cls}">
+              <div class="m-race-title-row">
+                <h2 class="m-race-name">${esc(race.v)}${race.rNum}R ${esc(race.name)}</h2>
+                ${race.gr ? `<span class="m-tag m-tag-gold">${esc(race.gr)}</span>` : ""}
+              </div>
+              <div class="m-meta-row">
+                <span class="m-tag ${sf.tag}">${esc(race.sf)}${race.dist}m</span>
+                <span class="m-tag">${esc(race.baba || "良")} / ${esc(race.wth || "晴")}</span>
+                ${race.tm ? `<span class="m-tag">発走 ${esc(race.tm)}</span>` : ""}
+                <span class="m-tag">${(race.horses || []).length}頭</span>
+                ${race.odTm ? `<span class="m-tag">${esc(race.odTm)}</span>` : ""}
+              </div>
+            </div>
+            <div class="m-fa-box ${faCls}">
+              ${dsBanner}
+              <div class="m-fa-top">
+                <div class="m-fa-title">${esc(faHeadline)}</div>
+              </div>
+              ${honmeiBox}
+              ${fa.note ? `<div class="m-fa-note">${esc(fa.note)}</div>` : ""}
+              ${av && Object.keys(av).length ? `<div class="m-ai-verdict-grid">${aiVerdictChips}</div>` : ""}
+            </div>
+            ${resBanner}
+            <div class="m-scroll-row">${aiChipsHtml}</div>
+            <div class="m-toolbar">
+              <div class="m-seg" role="group" aria-label="並び替え">
+                <button type="button" class="m-seg-btn ${state.sortMode === "ai" ? "active" : ""}" data-sort-mode="ai">AI順</button>
+                <button type="button" class="m-seg-btn ${state.sortMode === "umaban" ? "active" : ""}" data-sort-mode="umaban">馬番順</button>
+                <button type="button" class="m-seg-btn ${state.sortMode === "ninki" ? "active" : ""}" data-sort-mode="ninki">人気順</button>
+              </div>
+              <button type="button" class="m-pill ${state.favOnly ? "gold-active" : ""}" id="inlineFavFilterBtn">${state.favOnly ? "★お気に入りのみ" : "☆お気に入り絞込"}</button>
+            </div>
+            ${horseCards}`;
+
+          const jumpBet = document.getElementById("jumpToBettingBtn");
+          if (jumpBet) {
+            jumpBet.onclick = () => {
+              state.tab = "betting";
+              updateHeaderMode();
+              renderActiveTab();
+              window.scrollTo({ top: 0, behavior: "instant" });
+            };
+          }
+          const favBtnInline = document.getElementById("inlineFavFilterBtn");
+          if (favBtnInline) {
+            favBtnInline.onclick = () => {
+              state.favOnly = !state.favOnly;
+              showToast(state.favOnly ? "★お気に入り馬のいるレースのみ表示" : "全レース表示に戻しました");
+              renderAll();
+            };
+          }
+        };
+
+        const allocateTickets = (rawTickets, totalBudget, allocMode) => {
+          if (!Array.isArray(rawTickets) || rawTickets.length === 0) {
+            return { tickets: [], totalAmount: 0, syntheticOdds: 0, expectedRoi: 0 };
+          }
+          const tickets = rawTickets.map((t) => ({ ...t }));
+          let totalAmount = 0;
+          if (allocMode === "flat") {
+            const per = Math.max(100, Math.floor(totalBudget / tickets.length / 100) * 100);
+            tickets.forEach((t) => {
+              t.amount = per;
+              t.expectedReturn = Math.round(per * Number(t.odds || 1));
+              totalAmount += per;
+            });
+          } else {
+            const shares = tickets.map((t) => 1 / Math.max(1.1, Number(t.odds || 2)));
+            const sSum = shares.reduce((a, b) => a + b, 0) || 1;
+            tickets.forEach((t, i) => {
+              const amt = Math.max(100, Math.round((totalBudget * shares[i]) / sSum / 100) * 100);
+              t.amount = amt;
+              t.expectedReturn = Math.round(amt * Number(t.odds || 1));
+              totalAmount += amt;
+            });
+          }
+          const invSum = tickets.reduce((s, t) => s + 1 / Math.max(1.05, Number(t.odds || 1)), 0);
+          const syntheticOdds = invSum > 0 ? Math.round((1 / invSum) * 100) / 100 : 0;
+          const expRet = tickets.reduce((s, t) => s + t.amount * Number(t.odds || 0) * (Number(t.prob || 0) / 100), 0);
+          const expectedRoi = totalAmount > 0 ? Math.round((expRet / totalAmount) * 100) : 0;
+          return { tickets, totalAmount, syntheticOdds, expectedRoi };
+        };
+
+        const renderBettingTab = (race) => {
+          const el = document.getElementById("tab-betting");
+          if (!race) return;
+          const bets = race.bets || {};
+          const faPlans = bets.fa || {};
+          const personaPlans = bets.personas || {};
+
+          let activePlan = null;
+          let availableTypes = [];
+          if (state.betPersona === "fa") {
+            availableTypes = Object.keys(faPlans);
+            if (!availableTypes.includes(state.betType)) state.betType = availableTypes[0] || "umaren";
+            activePlan = faPlans[state.betType] || null;
+          } else {
+            const pList = personaPlans[state.betPersona] || [];
+            availableTypes = pList.map((_, idx) => String(idx));
+            activePlan = pList[Number(state.betType)] || pList[0] || null;
+          }
+
+          const rawTickets = activePlan && Array.isArray(activePlan.tickets) ? activePlan.tickets : [];
+          const calc = allocateTickets(rawTickets, state.betBudget, state.betAlloc);
+          const personaChips = AI_LIST.map((a) => `<button type="button" class="m-pill ${state.betPersona === a.key ? "active" : ""}" data-bet-persona="${a.key}">${a.label}</button>`).join("");
+          const typeChips = state.betPersona === "fa"
+            ? availableTypes.map((bt) => `<button type="button" class="m-pill ${state.betType === bt ? "active" : ""}" data-bet-type="${bt}">${BET_TYPE_LABELS[bt] || bt}</button>`).join("")
+            : (personaPlans[state.betPersona] || []).map((p, idx) => `<button type="button" class="m-pill ${(Number(state.betType) === idx || (!(personaPlans[state.betPersona] || [])[Number(state.betType)] && idx === 0)) ? "active" : ""}" data-bet-type="${idx}">${esc(p.label || BET_TYPE_LABELS[p.bt] || p.bt)}</button>`).join("");
+          const budgetChips = [1000, 3000, 5000, 10000, 20000].map((b) => `<button type="button" class="m-pill ${state.betBudget === b ? "gold-active" : ""}" data-bet-budget="${b}">${b.toLocaleString()}円</button>`).join("");
+
+          const ticketsHtml = calc.tickets.length === 0
+            ? `<div class="m-card" style="text-align:center;color:var(--text-sub);padding:18px 12px;">${esc((activePlan && activePlan.skipReason) || "該当する推奨買い目がありません（見送り推奨）")}</div>`
+            : calc.tickets.map((t) => {
+                const hitCls = t.isHit === true ? "hit" : "";
+                const hitTag = t.isHit === true ? `<span class="m-tag m-tag-green">🎯 的中</span>` : t.isHit === false ? `<span class="m-tag">不的中</span>` : "";
+                const torigami = t.expectedReturn < calc.totalAmount ? `<span class="m-tag m-tag-red" style="margin-top:2px;">ガミ注意</span>` : "";
+                return `<div class="m-ticket-card ${hitCls}">
+                  <div style="min-width:0;flex:1;">
+                    <div style="font-size:1.02rem;font-weight:900;">${esc(t.key)} ${hitTag}</div>
+                    <div style="font-size:0.76rem;color:var(--text-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(t.desc || "")}</div>
+                    <div style="font-size:0.75rem;color:var(--text-2);margin-top:2px;font-weight:700;">${Number(t.odds || 0).toFixed(1)}倍${t.isRealOdds ? "(実)" : ""} ／ 的中${Number(t.prob || 0).toFixed(1)}% ／ EV ${Number(t.ev || 0).toFixed(2)}</div>
+                  </div>
+                  <div style="text-align:right;flex-shrink:0;">
+                    <div style="font-size:1.02rem;font-weight:900;color:var(--gold-text);">${t.amount.toLocaleString()}円</div>
+                    <div style="font-size:0.74rem;color:var(--text-sub);font-weight:700;">想定 ${t.expectedReturn.toLocaleString()}円</div>
+                    ${torigami}
+                  </div>
+                </div>`;
+              }).join("");
+
+          el.innerHTML = `
+            <div class="m-card">
+              <div style="font-weight:900;font-size:0.86rem;margin-bottom:5px;">戦略・AI視点</div>
+              <div class="m-scroll-row">${personaChips}</div>
+              <div style="font-weight:900;font-size:0.82rem;margin-bottom:5px;">券種・フォーメーション</div>
+              <div class="m-scroll-row">${typeChips}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                <span style="font-weight:900;font-size:0.82rem;">予算設定: <span style="color:var(--gold-text);">${state.betBudget.toLocaleString()}円</span></span>
+                <div style="display:flex;gap:4px;">
+                  <button type="button" class="m-btn m-btn-sm" id="budgetMinusBtn">-1,000</button>
+                  <button type="button" class="m-btn m-btn-sm" id="budgetPlusBtn">+1,000</button>
+                </div>
+              </div>
+              <div class="m-scroll-row">${budgetChips}</div>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="m-pill ${state.betAlloc === "tilt" ? "active" : ""}" data-bet-alloc="tilt">合成オッズ傾斜</button>
+                <button type="button" class="m-pill ${state.betAlloc === "flat" ? "active" : ""}" data-bet-alloc="flat">均等配分</button>
+                <button type="button" class="m-btn m-btn-cyan m-btn-sm" id="copyMobileBetBtn" style="margin-left:auto;">📋 買い目コピー</button>
+              </div>
+            </div>
+            <div class="m-stat-grid">
+              <div class="m-stat-box"><div class="m-stat-lbl">買い目点数</div><div class="m-stat-val">${calc.tickets.length}点</div></div>
+              <div class="m-stat-box"><div class="m-stat-lbl">合計金額</div><div class="m-stat-val" style="color:var(--gold-text);">${calc.totalAmount.toLocaleString()}円</div></div>
+              <div class="m-stat-box"><div class="m-stat-lbl">合成オッズ</div><div class="m-stat-val" style="color:var(--cyan-text);">${calc.syntheticOdds.toFixed(2)}倍</div></div>
+              <div class="m-stat-box"><div class="m-stat-lbl">期待回収率</div><div class="m-stat-val" style="color:${calc.expectedRoi >= 100 ? "var(--green-text)" : "var(--text)"};">${calc.expectedRoi}%</div></div>
+            </div>
+            ${ticketsHtml}`;
+
+          const minusBtn = document.getElementById("budgetMinusBtn");
+          if (minusBtn) minusBtn.onclick = () => { state.betBudget = Math.max(500, state.betBudget - 1000); renderBettingTab(race); };
+          const plusBtn = document.getElementById("budgetPlusBtn");
+          if (plusBtn) plusBtn.onclick = () => { state.betBudget = Math.min(200000, state.betBudget + 1000); renderBettingTab(race); };
+          const copyBtn = document.getElementById("copyMobileBetBtn");
+          if (copyBtn) {
+            copyBtn.onclick = async () => {
+              if (calc.tickets.length === 0) { showToast("コピーする買い目がありません"); return; }
+              const lines = [
+                `【${race.v}${race.rNum}R ${race.name}】`,
+                ...calc.tickets.map((t) => `${t.key} ${t.amount}円 (${Number(t.odds || 0).toFixed(1)}倍)`),
+                `合計: ${calc.totalAmount.toLocaleString()}円 (${calc.tickets.length}点)`
+              ];
+              showToast((await copyText(lines.join("\n"))) ? "📋 買い目をコピーしました" : "コピーに失敗しました");
+            };
+          }
+        };
+
+        const renderPaceTab = (race) => {
+          const el = document.getElementById("tab-pace");
+          if (!race) return;
+          const p = race.pace || {};
+          const byUb = new Map((race.horses || []).map((h) => [Number(h.u), h]));
+          const marks = (race.fa && race.fa.marks) || {};
+
+          const renderZone = (title, arr) => {
+            const chips = (arr || []).map((u) => {
+              const h = byUb.get(Number(u));
+              if (!h) return "";
+              return `<span class="m-pace-chip"><span class="waku-badge waku-${h.w || 1}" style="width:22px;height:22px;font-size:0.74rem;border-radius:6px;">${h.u}</span>${esc(marks[String(h.u)] || "")}${esc(h.n.slice(0, 6))}</span>`;
+            }).join("");
+            return `<div class="m-pace-zone"><div style="font-size:0.82rem;font-weight:900;color:var(--cyan-text);">${title}</div><div class="m-pace-chips">${chips || '<span style="color:var(--text-sub);font-size:0.76rem;">該当なし</span>'}</div></div>`;
+          };
+
+          let lapHtml = "";
+          if (p.lap && Array.isArray(p.lap.laps) && p.lap.laps.length > 0) {
+            const bars = p.lap.laps.map((lp, idx) => {
+              const hPct = Math.max(18, Math.min(100, Math.round((14.2 - Number(lp)) * 22)));
+              return `<div class="m-lap-col"><span>${Number(lp).toFixed(1)}</span><div class="m-lap-rect" style="height:${hPct}%"></div><span style="color:var(--text-sub);">${(idx + 1) * 200}</span></div>`;
+            }).join("");
+            lapHtml = `<div class="m-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;"><strong>確定ラップ (前半3F ${p.lap.f3}s / 後半3F ${p.lap.l3}s)</strong><span class="m-tag m-tag-cyan">PCI ${p.lap.pci}</span></div><div class="m-lap-bars">${bars}</div></div>`;
+          }
+
+          const top4 = [...(race.horses || [])].sort((a, b) => Number((a.rnk && a.rnk[2]) || 99) - Number((b.rnk && b.rnk[2]) || 99)).slice(0, 4);
+          const top4Html = top4.map((h) => `<div class="m-card" style="padding:10px 11px;margin-bottom:7px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong>${esc(marks[String(h.u)] || "")} [${h.u}]${esc(h.n)} (${esc(h.jk)})</strong><span class="m-tag m-tag-cyan">${Number(h.od || 0).toFixed(1)}倍</span></div><div style="font-size:0.76rem;color:var(--text-sub);margin-top:4px;">父:${esc(h.sire || "-")} × 母父:${esc(h.bms || "-")}</div><div style="font-size:0.75rem;color:var(--text-2);margin-top:3px;font-weight:700;">能力:${h.ab} / 時計:${h.sp} / 調教:${h.tg} / 血統:${h.pg} / 騎手:${h.js}</div></div>`).join("");
+
+          el.innerHTML = `
+            <div class="m-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap;"><strong style="font-size:0.98rem;">展開予想</strong><span class="m-tag m-tag-gold">${esc(p.type || "ミドル")}</span></div><div style="font-size:0.82rem;color:var(--text-2);">${esc(p.comment || "")}</div></div>
+            ${renderZone("🚀 逃げ", p.groups && p.groups.e)}
+            ${renderZone("🐎 先行", p.groups && p.groups.l)}
+            ${renderZone("⚡ 差し", p.groups && p.groups.s)}
+            ${renderZone("🌪️ 追込", p.groups && p.groups.c)}
+            ${lapHtml}
+            <div style="font-weight:900;margin:10px 0 6px;color:var(--cyan-text);">上位馬 能力＆血統</div>
+            ${top4Html}
+            ${p.guide ? `<div class="m-card"><div style="font-weight:900;margin-bottom:4px;">コース解説 (${esc(race.v)}${esc(race.sf)}${race.dist}m)</div><div style="font-size:0.8rem;color:var(--text-2);">${esc(p.guide)}</div></div>` : ""}`;
+        };
+
+        const renderWin5Tab = () => {
+          const el = document.getElementById("tab-win5");
+          if (win5List.length === 0) {
+            el.innerHTML = `<div class="m-card">WIN5対象データがありません。</div>`;
+            return;
+          }
+          const cur = win5List.find((w) => w.ymd === state.win5Ymd) || win5List[0];
+          const plans = cur.plans || {};
+          const basePlan = plans[String(state.win5Budget)] || plans["4800"] || Object.values(plans)[0] || { legPicks: [[], [], [], [], []] };
+          const manual = state.win5ManualByYmd[cur.ymd];
+          const activePicks = manual || (basePlan.legPicks ? basePlan.legPicks.map((a) => [...a]) : [[], [], [], [], []]);
+
+          let combos = 1, jointProb = 1.0;
+          const legs = Array.isArray(cur.legs) ? cur.legs : [];
+          legs.forEach((leg, idx) => {
+            const selArr = activePicks[idx] || [];
+            combos *= Math.max(1, selArr.length);
+            const selSet = new Set(selArr.map(Number));
+            const pSum = (leg.horses || []).filter((h) => selSet.has(Number(h.u))).reduce((s, h) => s + Number(h.prob || 0), 0) / 100;
+            jointProb *= Math.max(0.001, pSum);
+          });
+          const totalCost = combos * 100;
+          const dateOpts = win5List.map((w) => `<option value="${esc(w.ymd)}" ${w.ymd === cur.ymd ? "selected" : ""}>${esc(w.date)} ${w.payout > 0 ? "(払戻:" + Number(w.payout).toLocaleString() + "円)" : "(AI予想)"}</option>`).join("");
+
+          const legsHtml = legs.map((leg, idx) => {
+            const selSet = new Set((activePicks[idx] || []).map(Number));
+            const winU = cur.winners && Number(cur.winners[idx]) > 0 ? Number(cur.winners[idx]) : 0;
+            const horsesHtml = (leg.horses || []).map((h) => {
+              const isSel = selSet.has(Number(h.u));
+              const isWin = winU > 0 && Number(h.u) === winU;
+              return `<button type="button" class="m-w5-horse-btn ${isSel ? "selected" : ""}" data-w5-leg="${idx}" data-w5-u="${h.u}">
+                <span style="display:flex;align-items:center;gap:7px;min-width:0;"><span class="waku-badge waku-${h.w || 1}" style="width:25px;height:25px;font-size:0.78rem;border-radius:6px;">${h.u}</span><strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(h.n)}</strong>${isWin ? '<span class="m-tag m-tag-gold">1着</span>' : ""}</span>
+                <span style="flex-shrink:0;font-size:0.76rem;color:var(--text-2);font-weight:700;">${Number(h.od || 0).toFixed(1)}倍 (${h.nk || "-"}人) / <strong style="color:var(--cyan-text);">${Number(h.prob || 0).toFixed(1)}%</strong></span>
+              </button>`;
+            }).join("");
+            return `<div class="m-w5-leg"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong>${idx + 1}R目: ${esc(leg.v)}${leg.rNum}R ${esc(leg.name || "")}</strong><span class="m-tag m-tag-cyan">選択 ${selSet.size}頭</span></div><div style="font-size:0.74rem;color:var(--text-sub);margin-top:2px;">${esc(leg.sf || "")}${leg.dist || ""}m ${leg.trap ? "⚠️1番人気危険警戒" : ""}</div>${horsesHtml}</div>`;
+          }).join("");
+
+          el.innerHTML = `
+            <div class="m-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+                <select id="win5DateSelect" class="m-select" style="flex:1;">${dateOpts}</select>
+                ${manual ? `<button type="button" class="m-btn m-btn-sm" id="resetWin5ManualBtn">推奨に戻す</button>` : ""}
+              </div>
+              <div class="m-scroll-row">
+                <button type="button" class="m-pill ${state.win5Budget === 2400 && !manual ? "active" : ""}" data-w5-budget="2400">節約 2,400円</button>
+                <button type="button" class="m-pill ${state.win5Budget === 4800 && !manual ? "active" : ""}" data-w5-budget="4800">標準 4,800円</button>
+                <button type="button" class="m-pill ${state.win5Budget === 9600 && !manual ? "active" : ""}" data-w5-budget="9600">勝負 9,600円</button>
+                <button type="button" class="m-btn m-btn-cyan m-btn-sm" id="copyWin5Btn" style="margin-left:auto;">📋 WIN5コピー</button>
+              </div>
+              <div style="font-size:0.74rem;color:var(--text-sub);">※各馬をタップして自由に追加・除外できます</div>
+            </div>
+            <div class="m-stat-grid">
+              <div class="m-stat-box"><div class="m-stat-lbl">フォーメーション</div><div class="m-stat-val">${activePicks.map((a) => a.length).join("×")} (${combos}点)</div></div>
+              <div class="m-stat-box"><div class="m-stat-lbl">購入金額</div><div class="m-stat-val" style="color:var(--gold-text);">${totalCost.toLocaleString()}円</div></div>
+              <div class="m-stat-box"><div class="m-stat-lbl">推定的中率</div><div class="m-stat-val" style="color:var(--cyan-text);">${(jointProb * 100).toFixed(2)}%</div></div>
+              <div class="m-stat-box"><div class="m-stat-lbl">確定払戻</div><div class="m-stat-val">${cur.payout > 0 ? Number(cur.payout).toLocaleString() + "円" : "未確定"}</div></div>
+            </div>
+            ${legsHtml}`;
+
+          const sel = document.getElementById("win5DateSelect");
+          if (sel) sel.onchange = () => { state.win5Ymd = sel.value; renderWin5Tab(); };
+          const rst = document.getElementById("resetWin5ManualBtn");
+          if (rst) rst.onclick = () => { delete state.win5ManualByYmd[cur.ymd]; renderWin5Tab(); };
+          const copyW5 = document.getElementById("copyWin5Btn");
+          if (copyW5) {
+            copyW5.onclick = async () => {
+              const lines = [
+                `【WIN5 ${cur.date}】 ${activePicks.map((a) => a.length).join("×")} = ${combos}点 (${totalCost.toLocaleString()}円)`,
+                ...legs.map((leg, idx) => {
+                  const selSet = new Set((activePicks[idx] || []).map(Number));
+                  const picks = (leg.horses || []).filter((h) => selSet.has(Number(h.u))).map((h) => `[${h.u}]${h.n}`).join(" / ");
+                  return `${idx + 1}R目 ${leg.v}${leg.rNum}R: ${picks || "未選択"}`;
+                })
+              ];
+              showToast((await copyText(lines.join("\n"))) ? "📋 WIN5買い目をコピーしました" : "コピーに失敗しました");
+            };
+          }
+        };
+
+        const renderResultsTab = () => {
+          const el = document.getElementById("tab-results");
+          const dayRaces = races.filter((r) => r.d === state.resultsDate).filter((r) => !state.resultsVenue || r.v === state.resultsVenue)
+            .sort((a, b) => String(a.vCd || "").localeCompare(String(b.vCd || "")) || Number(a.rNum) - Number(b.rNum));
+          const finRaces = dayRaces.filter((r) => r.fin);
+          let faBets = 0, faWins = 0, faTanPay = 0, godBets = 0, godWins = 0;
+          finRaces.forEach((r) => {
+            const fa = r.fa || {};
+            if (!fa.isKen && fa.honmeiU) {
+              faBets++;
+              const top1 = r.res && r.res.top3 && r.res.top3[0];
+              if (top1 && Number(top1.u) === Number(fa.honmeiU)) {
+                faWins++;
+                faTanPay += Number((r.res.pay && r.res.pay.tansho && r.res.pay.tansho.pay) || Math.round(Number(top1.od || 0) * 100));
+              }
+              if (fa.isGod) {
+                godBets++;
+                if (top1 && Number(top1.u) === Number(fa.honmeiU)) godWins++;
+              }
+            }
+          });
+          const faRoi = faBets > 0 ? Math.round((faTanPay / (faBets * 100)) * 100) : 0;
+          const dateOpts = dates.map((d) => `<option value="${esc(d)}" ${d === state.resultsDate ? "selected" : ""}>${esc(d)} (確定 ${races.filter((r) => r.d === d && r.fin).length}R)</option>`).join("");
+          const perf = (currentDataRef && currentDataRef.perf) || {};
+          const bench20 = perf.benchmark20Y || {};
+          const perfRows = ["kanzaki", "misaki", "kurosu", "himuro", "kujo"].map((k) => {
+            const v = bench20[k] && (bench20[k].val || bench20[k].all20y);
+            if (!v) return "";
+            const nameMap = { kanzaki: "🛡️神崎", misaki: "🌸美咲", kurosu: "🔥黒須", himuro: "🧊氷室", kujo: "🔮九条" };
+            return `<div class="m-past-item"><span><strong>${nameMap[k]}</strong></span><span>単回収 <strong>${v.tanRoi}%</strong> / 複回収 ${v.fukuRoi}% / 勝率 ${v.winRate}%</span></div>`;
+          }).join("");
+
+          const listHtml = dayRaces.map((r) => {
+            const fa = r.fa || {};
+            const top3 = (r.res && r.res.top3) || [];
+            const isFaHit = top3[0] && fa.honmeiU && Number(top3[0].u) === Number(fa.honmeiU);
+            const tanPay = r.res && r.res.pay && r.res.pay.tansho ? Number(r.res.pay.tansho.pay || 0) : 0;
+            const umaPay = r.res && r.res.pay && r.res.pay.umaren ? Number(r.res.pay.umaren.pay || 0) : 0;
+            const triPay = r.res && r.res.pay && r.res.pay.sanrenpuku ? Number(r.res.pay.sanrenpuku.pay || 0) : 0;
+            return `<div class="m-card" style="padding:10px 11px;margin-bottom:7px;cursor:pointer;" data-jump-race="${esc(r.id)}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <strong>${esc(r.v)}${r.rNum}R ${esc(r.name)}</strong>
+                ${isFaHit ? `<span class="m-tag m-tag-green">🎯◎1着</span>` : r.fin ? `<span class="m-tag">確定</span>` : `<span class="m-tag m-tag-cyan">未確定</span>`}
+              </div>
+              <div style="font-size:0.76rem;color:var(--text-2);margin-top:3px;">${esc(fa.label || "")} ${fa.honmeiU ? `◎[${fa.honmeiU}]${esc(fa.honmeiName || "")}` : ""}</div>
+              ${top3.length > 0 ? `<div style="font-size:0.75rem;color:var(--text-sub);margin-top:4px;">着順: ${top3.map((t, i) => `${i + 1}[${t.u}]${esc(t.n)}`).join(" - ")}${tanPay || umaPay || triPay ? `<br/>払戻: 単${tanPay.toLocaleString()} / 馬連${umaPay.toLocaleString()} / 3連複${triPay.toLocaleString()}` : ""}</div>` : ""}
+            </div>`;
+          }).join("");
+
+          el.innerHTML = `
+            <div class="m-card">
+              <select id="resultsDateSelect" class="m-select" style="margin-bottom:9px;">${dateOpts}</select>
+              <div class="m-stat-grid" style="margin-bottom:0;">
+                <div class="m-stat-box"><div class="m-stat-lbl">最終権限 参戦/1着</div><div class="m-stat-val">${faBets}戦 ${faWins}勝</div></div>
+                <div class="m-stat-box"><div class="m-stat-lbl">当日 単勝回収率</div><div class="m-stat-val" style="color:${faRoi >= 100 ? "var(--gold-text)" : "var(--text)"};">${faRoi}%</div></div>
+                <div class="m-stat-box"><div class="m-stat-lbl">⚡神の一撃</div><div class="m-stat-val">${godBets}戦 ${godWins}勝</div></div>
+                <div class="m-stat-box"><div class="m-stat-lbl">確定レース数</div><div class="m-stat-val">${finRaces.length}/${dayRaces.length}R</div></div>
+              </div>
+            </div>
+            ${listHtml}
+            ${perfRows ? `<div class="m-card"><div style="font-weight:900;margin-bottom:5px;color:var(--gold-text);">📊 20年検証OOTベンチマーク</div>${perfRows}</div>` : ""}`;
+
+          const rSel = document.getElementById("resultsDateSelect");
+          if (rSel) rSel.onchange = () => { state.resultsDate = rSel.value; renderResultsTab(); };
+        };
+
+        const renderShobuSheet = () => {
+          const faRaces = races.filter((r) => r.d === state.date && r.fa && !r.fa.isKen)
+            .sort((a, b) => Number(b.fa.isGod) - Number(a.fa.isGod) || String(a.vCd || "").localeCompare(String(b.vCd || "")) || Number(a.rNum) - Number(b.rNum));
+          const dsList = (currentDataRef && currentDataRef.dailyShobu && currentDataRef.dailyShobu[state.date]) || [];
+          const aiOnlyRaces = races.filter((r) => r.d === state.date && (!r.fa || r.fa.isKen) && !r.dailyShobu && r.aiVerdicts && Object.values(r.aiVerdicts).some((v) => v && !v.isKen))
+            .sort((a, b) => String(a.vCd || "").localeCompare(String(b.vCd || "")) || Number(a.rNum) - Number(b.rNum));
+
+          document.getElementById("shobuSheetTitle").textContent = `⚡ ${state.date} 勝負レース (厳選${dsList.length}R / 最終権限${faRaces.length}R)`;
+
+          const sections = [];
+          if (faRaces.length > 0) {
+            sections.push(
+              `<div style="font-size:0.84rem;font-weight:900;color:var(--gold-text);margin:2px 0 6px;">⚡ 神の一撃・👑最終権限承認 (${faRaces.length}R)</div>` +
+              faRaces.map((r) => `<div class="m-card" style="cursor:pointer;border-color:${r.fa.isGod ? "var(--gold-bd)" : "var(--cyan-bd)"};" data-jump-race="${esc(r.id)}"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong>${esc(r.v)}${r.rNum}R ${esc(r.name)}</strong><span class="m-tag ${r.fa.isGod ? "m-tag-gold" : "m-tag-cyan"}">${r.fa.isGod ? "⚡神の一撃" : "👑承認"}</span></div><div style="font-size:0.84rem;font-weight:900;margin-top:4px;color:var(--gold-text);">◎[${r.fa.honmeiU}] ${esc(r.fa.honmeiName || "")} (勝率${Number(r.fa.prob || 0).toFixed(1)}% / EV${Number(r.fa.ev || 0).toFixed(2)})</div><div style="font-size:0.75rem;color:var(--text-2);margin-top:3px;">${esc(r.fa.note || "")}</div></div>`).join("")
+            );
+          }
+          if (dsList.length > 0) {
+            sections.push(
+              `<div style="font-size:0.84rem;font-weight:900;color:var(--cyan-text);margin:10px 0 6px;">🔥 今日の勝負レース厳選 (${dsList.length}R)</div>` +
+              dsList.map((pk) => `<div class="m-card" style="cursor:pointer;border-color:var(--gold-bd);" data-jump-race="${esc(pk.id)}"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong>${esc(pk.v)}${pk.rNum}R ${esc(pk.name)}</strong><span class="m-tag m-tag-gold">${esc(pk.tier)} / ${pk.conf}%</span></div><div style="font-size:0.84rem;font-weight:900;margin-top:4px;color:var(--gold-text);">◎[${pk.u}] ${esc(pk.n)} (${Number(pk.od || 0).toFixed(1)}倍 / ${esc(pk.lead)})</div>${Array.isArray(pk.reasons) && pk.reasons.length ? `<div style="font-size:0.74rem;color:var(--text-2);margin-top:3px;">${pk.reasons.map((x) => esc(x)).join(" ／ ")}</div>` : ""}</div>`).join("")
+            );
+          }
+          if (aiOnlyRaces.length > 0) {
+            sections.push(
+              `<div style="font-size:0.84rem;font-weight:900;color:var(--text-2);margin:10px 0 6px;">⚔️ 各AI個別参戦レース (${aiOnlyRaces.length}R)</div>` +
+              aiOnlyRaces.map((r) => {
+                const tags = Object.entries(r.aiVerdicts).filter(([, v]) => v && !v.isKen).map(([k, v]) => {
+                  const nm = k === "kanzaki" ? "神崎" : k === "misaki" ? "美咲" : k === "kurosu" ? "黒須" : k === "himuro" ? "氷室" : k === "kujo" ? "九条" : "亀谷";
+                  return `<span class="m-tag ${v.mult >= 2 ? "m-tag-gold" : "m-tag-cyan"}">${nm}:◎[${v.u}]${esc(v.n.slice(0, 4))}</span>`;
+                }).join("");
+                return `<div class="m-card" style="cursor:pointer;padding:9px 10px;" data-jump-race="${esc(r.id)}"><div style="font-weight:900;margin-bottom:4px;">${esc(r.v)}${r.rNum}R ${esc(r.name)}</div><div style="display:flex;flex-wrap:wrap;gap:4px;">${tags}</div></div>`;
+              }).join("")
+            );
+          }
+
+          document.getElementById("shobuSheetBody").innerHTML = sections.length > 0
+            ? sections.join("")
+            : `<div class="m-card">この開催日は参戦対象の勝負レースがありません。</div>`;
+        };
+
+        const renderActiveTab = () => {
+          updateHeaderMode();
+          const race = getCurrentRace();
+          document.querySelectorAll(".m-tab-panel").forEach((p) => p.classList.remove("active"));
+          document.getElementById(`tab-${state.tab}`).classList.add("active");
+          document.querySelectorAll(".m-bnav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === state.tab));
+          if (state.tab === "shutuba") renderShutubaTab(race);
+          else if (state.tab === "betting") renderBettingTab(race);
+          else if (state.tab === "pace") renderPaceTab(race);
+          else if (state.tab === "win5") renderWin5Tab();
+          else if (state.tab === "results") renderResultsTab();
+        };
+
+        const renderAll = () => { renderSelectors(); renderActiveTab(); };
+        rerenderAppFn = (nextData) => { syncDataContext(nextData); renderAll(); };
+
+        document.getElementById("dateSelect").addEventListener("change", (e) => {
+          state.date = e.target.value; state.venue = ""; state.raceId = ""; renderAll();
+        });
+        document.getElementById("venueSelect").addEventListener("change", (e) => {
+          state.venue = e.target.value; state.raceId = ""; renderAll();
+        });
+        document.getElementById("raceStrip").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-rid]");
+          if (!btn) return;
+          state.raceId = btn.dataset.rid;
+          renderAll();
+        });
+
+        const stepRace = (dir) => {
+          const list = getRacesForDate(state.date).filter((r) => r.v === state.venue);
+          if (list.length === 0) return;
+          const idx = list.findIndex((r) => r.id === state.raceId);
+          state.raceId = list[(idx + dir + list.length) % list.length].id;
+          renderAll();
+        };
+        document.getElementById("prevRaceBtn").addEventListener("click", () => stepRace(-1));
+        document.getElementById("nextRaceBtn").addEventListener("click", () => stepRace(1));
+        document.querySelector(".m-bottom-nav").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-tab]");
+          if (!btn) return;
+          state.tab = btn.dataset.tab;
+          renderActiveTab();
+          window.scrollTo({ top: 0, behavior: "instant" });
+        });
+
+        document.getElementById("toggleThemeBtn").addEventListener("click", () => {
+          currentTheme = currentTheme === "light" ? "dark" : "light";
+          applyTheme(currentTheme);
+          saveJsonStorage(THEME_KEY, currentTheme);
+          showToast(currentTheme === "light" ? "☀️ 屋外見やすいライトモード" : "🌙 ダークモード");
+        });
+        document.getElementById("toggleFontBtn").addEventListener("click", () => {
+          currentFontLevel = applyFontLevel(currentFontLevel + 1);
+          saveJsonStorage(FONT_LEVEL_KEY, currentFontLevel);
+          showToast(`文字サイズ: ${FONT_LABELS[currentFontLevel]}`);
+        });
+
+        document.getElementById("openShobuSheetBtn").addEventListener("click", () => {
+          renderShobuSheet();
+          document.getElementById("shobuSheet").classList.add("open");
+        });
+        document.getElementById("closeShobuSheetBtn").addEventListener("click", () => {
+          document.getElementById("shobuSheet").classList.remove("open");
+        });
+        document.getElementById("shobuSheet").addEventListener("click", (e) => {
+          if (e.target.id === "shobuSheet") document.getElementById("shobuSheet").classList.remove("open");
+        });
+
+        document.getElementById("refreshDataBtn").addEventListener("click", async () => {
+          if (!activePasscode) return;
+          showToast("🔄 最新データを確認中...");
+          try {
+            const bytes = await fetchEncryptedBytes(true);
+            const data = await decryptMobilePayload(bytes, activePasscode);
+            rerenderAppFn(data);
+            showToast(`✅ 最新データに更新しました (${data.generatedLabel || ""})`);
+          } catch (err) {
+            showToast(`⚠️ 更新エラー: ${(err && err.message) || err}`);
+          }
+        });
+
+        document.getElementById("lockAppBtn").addEventListener("click", () => {
+          try { localStorage.removeItem(PASS_STORE_KEY); } catch {}
+          activePasscode = "";
+          appShell.style.display = "none";
+          lockScreen.style.display = "flex";
+          passcodeInput.value = "";
+          lockError.textContent = "ロックしました（再解除するにはパスコードを入力）";
+        });
+
+        document.addEventListener("click", (e) => {
+          const jumpEl = e.target.closest("[data-jump-race]");
+          if (jumpEl) {
+            const target = races.find((r) => r.id === jumpEl.dataset.jumpRace);
+            if (target) {
+              state.date = target.d; state.venue = target.v; state.raceId = target.id; state.tab = "shutuba";
+              document.getElementById("shobuSheet").classList.remove("open");
+              renderAll();
+              window.scrollTo({ top: 0, behavior: "instant" });
+            }
+            return;
+          }
+          const aiChip = e.target.closest("[data-aiview]");
+          if (aiChip) {
+            state.aiView = aiChip.dataset.aiview;
+            state.sortMode = "ai";
+            renderShutubaTab(getCurrentRace());
+            return;
+          }
+          const sortBtn = e.target.closest("[data-sort-mode]");
+          if (sortBtn) {
+            state.sortMode = sortBtn.dataset.sortMode;
+            renderShutubaTab(getCurrentRace());
+            return;
+          }
+          const favBtn = e.target.closest("[data-fav-key]");
+          if (favBtn) {
+            const k = favBtn.dataset.favKey;
+            if (state.favHorses[k]) { delete state.favHorses[k]; showToast("お気に入りから外しました"); }
+            else { state.favHorses[k] = true; showToast(`★ ${k} をお気に入り登録しました`); }
+            saveJsonStorage(FAV_KEY, state.favHorses);
+            renderShutubaTab(getCurrentRace());
+            return;
+          }
+          const hToggle = e.target.closest("[data-toggle-horse]");
+          if (hToggle) {
+            const race = getCurrentRace();
+            const key = race.id + "_" + hToggle.dataset.toggleHorse;
+            state.openHorses[key] = !state.openHorses[key];
+            renderShutubaTab(race);
+            return;
+          }
+          const bp = e.target.closest("[data-bet-persona]");
+          if (bp) {
+            state.betPersona = bp.dataset.betPersona;
+            state.betType = state.betPersona === "fa" ? "umaren" : "0";
+            renderBettingTab(getCurrentRace());
+            return;
+          }
+          const bt = e.target.closest("[data-bet-type]");
+          if (bt) { state.betType = bt.dataset.betType; renderBettingTab(getCurrentRace()); return; }
+          const bb = e.target.closest("[data-bet-budget]");
+          if (bb) { state.betBudget = Number(bb.dataset.betBudget) || 5000; renderBettingTab(getCurrentRace()); return; }
+          const ba = e.target.closest("[data-bet-alloc]");
+          if (ba) { state.betAlloc = ba.dataset.betAlloc; renderBettingTab(getCurrentRace()); return; }
+          const w5b = e.target.closest("[data-w5-budget]");
+          if (w5b) {
+            state.win5Budget = Number(w5b.dataset.w5Budget) || 4800;
+            delete state.win5ManualByYmd[state.win5Ymd];
+            renderWin5Tab();
+            return;
+          }
+          const w5h = e.target.closest("[data-w5-u]");
+          if (w5h) {
+            const cur = win5List.find((w) => w.ymd === state.win5Ymd) || win5List[0];
+            if (!cur) return;
+            if (!state.win5ManualByYmd[cur.ymd]) {
+              const plans = cur.plans || {};
+              const basePlan = plans[String(state.win5Budget)] || plans["4800"] || Object.values(plans)[0];
+              state.win5ManualByYmd[cur.ymd] = basePlan && basePlan.legPicks ? basePlan.legPicks.map((a) => [...a]) : [[], [], [], [], []];
+            }
+            const legIdx = Number(w5h.dataset.w5Leg);
+            const u = Number(w5h.dataset.w5U);
+            const arr = state.win5ManualByYmd[cur.ymd][legIdx] || [];
+            const pos = arr.indexOf(u);
+            if (pos >= 0) {
+              if (arr.length > 1) arr.splice(pos, 1);
+              else showToast("各レグ最低1頭は選択してください");
+            } else {
+              arr.push(u);
+            }
+            state.win5ManualByYmd[cur.ymd][legIdx] = arr;
+            renderWin5Tab();
+          }
+        });
+
+        syncDataContext(DATA);
+        renderAll();
+      };
+
+      const attemptUnlock = async (passcode, remember, isAuto = false, forceRefresh = false) => {
+        lockError.textContent = "";
+        unlockBtn.disabled = true;
+        unlockBtn.textContent = "🔓 復号中...";
+        try {
+          const bytes = await fetchEncryptedBytes(forceRefresh);
+          const data = await decryptMobilePayload(bytes, passcode);
+          activePasscode = passcode;
+          if (remember) {
+            try { localStorage.setItem(PASS_STORE_KEY, passcode); } catch {}
+          } else {
+            try { localStorage.removeItem(PASS_STORE_KEY); } catch {}
+          }
+          bootKeibaApp(data);
+        } catch (err) {
+          if (isAuto) {
+            try { localStorage.removeItem(PASS_STORE_KEY); } catch {}
+          }
+          lockError.textContent = err && err.message ? err.message : String(err);
+        } finally {
+          unlockBtn.disabled = false;
+          unlockBtn.textContent = "🔓 ロック解除して開く";
+        }
+      };
+
+      unlockForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pass = passcodeInput.value.trim();
+        if (!pass) return;
+        attemptUnlock(pass, rememberPassCheckbox.checked, false, false);
+      });
+
+      document.getElementById("lockReloadBtn").addEventListener("click", async () => {
+        cachedEncryptedBytes = null;
+        await fetchMetaInfo(true);
+        showToast("🔄 最新データ情報を取得しました");
+      });
+
+      fetchMetaInfo(false);
+      let savedPass = "";
+      try { savedPass = localStorage.getItem(PASS_STORE_KEY) || ""; } catch {}
+      if (savedPass) {
+        passcodeInput.value = savedPass;
+        attemptUnlock(savedPass, true, true, false);
+      }
+    })();
+  </script>
+</body>
+</html>
